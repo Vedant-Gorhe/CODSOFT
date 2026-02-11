@@ -1,0 +1,247 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Calculator Container ===== */
+.calculator {
+    width: 340px;
+    background: rgba(30, 30, 47, 0.95);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(99, 91, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Header ===== */
+.calculator-header {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* ===== Display ===== */
+.display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.expression {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 1rem;
+    min-height: 24px;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.result {
+    color: #ffffff;
+    font-size: 2.4rem;
+    font-weight: 300;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    letter-spacing: 1px;
+    transition: transform 0.15s ease, color 0.2s ease;
+}
+
+.result.pop {
+    animation: popResult 0.2s ease;
+}
+
+@keyframes popResult {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Grid Layout ===== */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* ===== Button Base ===== */
+.btn {
+    height: 62px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.12s ease,
+        box-shadow 0.2s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ripple effect */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.3), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.btn:active::after {
+    opacity: 1;
+    transition: opacity 0s;
+}
+
+/* ===== Button Click Animation ===== */
+.btn:active {
+    transform: scale(0.92);
+}
+
+.btn.clicked {
+    animation: btnClick 0.25s ease;
+}
+
+@keyframes btnClick {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* ===== Number Buttons ===== */
+.btn-number {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.btn-number:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+/* ===== Zero Button (spans 2 columns) ===== */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* ===== Operator Buttons ===== */
+.btn-operator {
+    background: rgba(99, 91, 255, 0.2);
+    color: #a39dff;
+}
+
+.btn-operator:hover {
+    background: rgba(99, 91, 255, 0.35);
+    box-shadow: 0 4px 15px rgba(99, 91, 255, 0.15);
+}
+
+.btn-operator.active {
+    background: rgba(99, 91, 255, 0.5);
+    box-shadow: 0 0 18px rgba(99, 91, 255, 0.3);
+}
+
+/* ===== Clear Button ===== */
+.btn-clear {
+    background: rgba(255, 82, 82, 0.15);
+    color: #ff6b6b;
+}
+
+.btn-clear:hover {
+    background: rgba(255, 82, 82, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 82, 82, 0.1);
+}
+
+/* ===== Delete Button ===== */
+.btn-delete {
+    background: rgba(255, 165, 0, 0.15);
+    color: #ffb347;
+}
+
+.btn-delete:hover {
+    background: rgba(255, 165, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 165, 0, 0.1);
+}
+
+/* ===== Equals Button ===== */
+.btn-equals {
+    background: linear-gradient(135deg, #635bff, #7c4dff);
+    color: #ffffff;
+    grid-column: span 2;
+}
+
+.btn-equals:hover {
+    background: linear-gradient(135deg, #7c74ff, #9370ff);
+    box-shadow: 0 6px 20px rgba(99, 91, 255, 0.35);
+}
+
+/* ===== Error State ===== */
+.result.error {
+    color: #ff6b6b;
+    font-size: 1.6rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+    .calculator {
+        width: 95vw;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .btn {
+        height: 54px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .result {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .calculator {
+        width: 380px;
+    }
+
+    .btn {
+        height: 68px;
+    }
+}
